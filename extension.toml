@@ -1,0 +1,23 @@
+[extension]
+id = "antigravity-rozi-sessions"
+title = "Antigravity conversations"
+description = "Tells rozi which conversation each Antigravity CLI pane is in, so restoring a session reopens it"
+version = "0.1.0"
+api = 1
+min_rozi = "0.1.2"
+homepage = "https://github.com/tui-lipan/antigravity-rozi-sessions"
+# Linux reads a process's open files from /proc, macOS from lsof. Windows offers neither for a pane.
+platforms = ["linux", "macos"]
+
+# Defaults. Override them in [extensions.antigravity-rozi-sessions] in config.toml.
+[settings]
+# Seconds between looks at the Antigravity panes of the session on screen.
+poll_seconds = 2
+
+[[services]]
+name = "watch"
+exec = ["python3", "./bin/agy_sessions.py"]
+# Beside each session's Antigravity processes, whose open files a client on another machine cannot
+# see.
+placement = "each-host"
+restart = "on-failure"
